@@ -1,0 +1,35 @@
+services: ## 使用のイメージを定義
+
+  wordpress:
+    build:
+      context: .
+      dockerfile: .docker/wp/Dockerfile
+    restart: no
+    ports:
+      - "8080:80" ## コンテナ内のポート80はホストでポート8080を使う    
+    volumes:
+      - ./wp/plugins/ngo-donation-block:/var/www/html/wp-content/plugins/ngo-donation-block ## コンテナ内のプラグインフォルダーをローカルデータで上書き      
+      - ./wp/plugins/my-awesome-block:/var/www/html/wp-content/plugins/my-awesome-block ## コンテナ内のプラグインフォルダーをローカルデータで上書き      
+    environment:
+        WORDPRESS_DB_HOST: "${DB_HOST}"
+        WORDPRESS_DB_NAME: "${DB_NAME}"
+        WORDPRESS_DB_USER: "${DB_USER}"
+        WORDPRESS_DB_PASSWORD: "${DB_PASS}"
+        WORDPRESS_DEBUG: "${WP_DEBUG}"
+    depends_on:
+      - mysql ## mysqlコンテナが開始あと、wordpressコンテナが立ち上がる
+
+  mysql:
+    image: mysql:5.7 ## dockerhubからイメージをそのまま取得
+    restart: no
+    volumes:
+      - mysql_data:/var/lib/mysql ##　この下に新規ドッカーボリュームを作る
+    environment:
+      MYSQL_DATABASE: "${DB_NAME}"
+      MYSQL_USER: "${DB_USER}"
+      MYSQL_PASSWORD: "${DB_PASS}"
+      MYSQL_ROOT_PASSWORD: "${DB_PASS}"
+
+
+volumes:
+  mysql_data: {} ##上記のvolumes: mysql_data:/var/lib/mysqlの呼ばれたボリューム

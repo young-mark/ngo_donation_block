@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES6",
+    "module": "ESNext",
+    "jsx": "react-jsx",
+    "strict": true,
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@data/*": ["src/ngo-donation-block/data/*"],
+      "@styles/*": ["src/ngo-donation-block/styles/*"],
+      "@defs/*": ["src/ngo-donation-block/defs/*"],
+      "@components/*": ["src/ngo-donation-block/components/*"]
+    }
+  },
+  "include": ["src"]
+}

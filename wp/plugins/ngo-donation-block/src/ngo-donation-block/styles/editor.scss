@@ -1,0 +1,36 @@
+/**
+ * The following styles get applied inside the editor only.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+.wp-block-create-block-ngo-donation-block {
+	border: 1px dotted #f00;
+}
+
+.donationEditor__wrapper {
+	background-color: #fff;
+	box-shadow: 0 0 0.6rem color-mix(in srgb, #000, transparent 90%);
+	padding: 0.5rem 1.4rem;
+	border-radius: 0.4rem;
+}
+
+.donationEditor__paymentGroup {
+	border-bottom: 1px solid color-mix(in srgb, black, transparent 90%);
+	padding-block: 1.5rem;
+	&:last-child {
+		border-bottom: none;
+	}
+}
+
+
+.donationEditor__cardIcon {
+	svg {
+		// min-width: 3.2rem;
+		width: clamp(25%, 3.2rem, 3.2rem);
+		fill: blue;
+	}	
+}
+.donationEditor__cardLabel {
+	font-size: 60%;
+}

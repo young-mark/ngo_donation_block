@@ -1,0 +1,93 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "young-mark/ngo-donation-block",
+	"version": "0.1.0",
+	"title": "Ngo Donation Block",
+	"category": "widgets",
+	"icon": "heart",
+	"description": "A block to drop into your posts to solicit donations",
+	"attributes": {
+		"projectName": {
+			"type": "string",
+			"source": "html",
+			"selector": ".donation__project-name",
+			"default": "Make a One-Time Donation:"			
+		},
+		"imageUrl": {
+			"type": "string",
+			"source": "attribute",
+			"selector": ".donation__img",
+			"attribute": "src"
+		},
+		"accountsBank": {
+			"type": "array",
+			"default": [
+				{
+					"enableBank": true,
+					"bankName": "Global Donors Trust Bank",
+					"bankAddress": "123 Mission Blvd, New York, NY, USA",
+					"accountName": "Global Relief Fund",
+					"accountNumber": "123-456789-01",
+					"swiftCode": "GDTBUS33",
+					"iban": "US00GDTB12345678901"					
+				},				
+				{
+					"enableBank": true,
+					"bankName": "Unity Cooperative Bank",
+					"bankAddress": "45 Outreach Lane, London, UK",
+					"accountName": "NGO Alliance International",
+					"accountNumber": "987-654321-09",
+					"swiftCode": "UCBLGB2L",
+					"iban": "GB00UCBA98765432109"					
+				}
+			],
+			"selector": ".donation__bank-item"
+		},
+		"enableCreditCard": {
+			"type": "boolean",
+			"default": false
+		},
+		"accountCreditCard": {
+			"type": "string",
+			"default": ""
+		},
+		"acceptedCreditCards": {
+			"type": "array",
+			"default": []
+		},
+		"enablePayPay": {
+			"type": "boolean",
+			"default": false
+		},
+		"accountPayPay": {
+			"type": "string",
+			"default": ""
+		},
+		"enablePayPal": {
+			"type": "boolean",
+			"default": false
+		},
+		"accountPayPal": {
+			"type": "string",
+			"default": ""
+		},
+		"enableApplePay": {
+			"type": "boolean",
+			"default": false
+		},
+		"accountApplePay": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"example": {},
+	"supports": {
+		"html": false
+	},
+	"textdomain": "ngo-donation-block",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js"
+}

@@ -1,0 +1,1 @@
+type CreditCardType = "visa" | "mastercard" | "american express" | "jcb"

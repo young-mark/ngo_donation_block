@@ -1,0 +1,134 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+:root {
+	--rounded-border: 0.22rem;
+	--color-grey: rgb(80,80,80);
+	--color-blue: #4255D4;
+}
+
+.wp-block-create-block-ngo-donation-block {
+	background-color: #21759b;
+	color: #fff;
+	padding: 2px;
+}
+
+.donation__wrapper {		
+	padding: 1.4rem 2.4rem;
+	border-radius: var(--rounded-border);
+	position: relative;	
+	color: var(--color-grey);
+	display: flex;
+	flex-direction: column;
+	gap: 1.4rem;	
+}
+.donation__projectName {
+	width: fit-content;
+	font-size: 175%;
+    font-weight: 500;
+	color: var(--color-blue);
+	font-family: serif;	
+	margin-block: 0.4rem;
+}
+.donation__sectionTitle {
+	letter-spacing: 0.015em;
+	margin-block: 0;
+	margin-bottom: 0.8rem;
+}
+.donation__sectionTitle--clickable {
+	display: block;
+	cursor: pointer;
+	position: relative;
+	padding-block: 0.5rem;	
+	
+	transition: 200ms ease all;
+	&:hover {		
+		opacity: 0.8;
+		text-decoration: underline;
+	}
+	&:after {
+		content: "+";
+		position: absolute;
+		right: 1rem;
+		top: 50%;
+		transform: translateY(-50%);		
+		font-size: 120%;	
+	}
+}
+.donation__sectionCollapsible {
+	&:open {
+		.donation__sectionTitle--clickable:after {
+			content: "-";
+		}		
+	}
+}
+.donation__bankList {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: max(7.5%, 3rem);
+}
+.donation__bankItem {
+	font-size: 72.5%;
+	line-height: 1.6;
+	letter-spacing: 0.015em;
+}
+.bankItem__title {
+	font-weight: 500;
+	margin-block: 0;
+	margin-bottom: 0.35rem;
+}
+.bankItem__content {	
+	font-size: 100%;
+	padding-left: 1.4rem;
+	border-left: 1px solid color-mix(in srgb, black, transparent 80%);
+}
+.donation__creditCardButton {	
+	display: flex;
+	gap: 0.6rem;
+	background: var(--color-blue);
+	color: #fff;
+	border-radius: var(--rounded-border);	
+	box-shadow: 0 0 1px 0 black;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 0.4rem;
+	transition: 200ms ease all;
+	&:hover {		
+		opacity: 0.8;
+	}
+}
+.icon__creditCard {
+	width: 3.2rem;
+	display: flex;
+	svg {
+		fill: rgb(255,255,255);
+	}
+}
+.donation__digitalPaymentList {
+	display: flex;
+	gap: 1rem;
+}
+.donation__digitalPaymentItem {
+	height: 2.1rem;
+	width: 6.4rem;
+	object-fit: contain;
+	padding: 1rem 2rem;	
+	box-shadow: 0 0 1px 0 black;
+	border-radius: var(--rounded-border);
+	display: flex;
+	cursor: pointer;	
+	transition: 200ms ease all;
+	&:hover {		
+		opacity: 0.65;
+	}
+
+	svg {
+		width: 100%;
+		height: auto;
+	}		
+	
+}
